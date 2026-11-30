@@ -68,9 +68,24 @@ class Solution {
 
  public:
   void setZeroes(vvi& matrix) {
-    print(matrix);
+    // print(matrix);
 
     int m = sz(matrix), n = sz(matrix[0]);
+    bool firstRowHasZero = false, firstColHasZero = false;
+    rep(col, 0, n) {
+      if (matrix[0][col] == 0) {
+        firstRowHasZero = true;
+        break;
+      }
+    }
+
+    rep(row, 0, m) {
+      if (matrix[row][0] == 0) {
+        firstColHasZero = true;
+        break;
+      }
+    }
+
     // mark top row, col for each zero cell under the top row and col
     rep(i, 1, m) {
       rep(j, 1, n) {
@@ -81,7 +96,7 @@ class Solution {
       }
     }
 
-    print(matrix);
+    // print(matrix);
 
     // process each row except top row
     rep(row, 1, m) {
@@ -91,7 +106,7 @@ class Solution {
       // rep(col, 0, n) { matrix[row][col] = 0; }
     }
 
-    print(matrix);
+    // print(matrix);
 
     // process each col except first col
     rep(col, 1, n) {
@@ -100,17 +115,20 @@ class Solution {
       rep(row, 0, m) { matrix[row][col] = 0; }
     }
 
-    print(matrix);
+    // print(matrix);
 
     // now process first row and col if needed
-    if (matrix[0][0] == 0 || matrix[0][n - 1] == 0) {
-      int c = 0;
-      if (matrix[0][n - 1] == 0) c = n - 1;
+    if (firstRowHasZero) {
+      bool flag = matrix[0][0] == 0;
       fill(all(matrix[0]), 0);
-      rep(row, 1, m) { matrix[row][c] = 0; }
+      if (flag) {
+        rep(row, 0, m) { matrix[row][0] = 0; }
+      }
+    } else if (firstColHasZero) {
+      rep(row, 0, m) { matrix[row][0] = 0; }
     }
 
-    print(matrix);
+    // print(matrix);
   }
 };
 
@@ -127,9 +145,11 @@ vector<TestCase> getTests() {
   TestCase case3 = {{{1, 0}}, {{0, 0}}};
   TestCase case4 = {{{1, 1, 0}, {1, 1, 1}, {1, 1, 1}},
                     {{0, 0, 0}, {1, 1, 0}, {1, 1, 0}}};
+  TestCase case5 = {{{1}, {0}}, {{0}, {0}}};
+  TestCase case6 = {{{1, 0, 3}}, {{0, 0, 0}}};
 
-  // return {case3};
-  return {case1, case2, case3, case4};
+  // return {case6};
+  return {case1, case2, case3, case4, case5, case6};
 }
 
 int main() {
