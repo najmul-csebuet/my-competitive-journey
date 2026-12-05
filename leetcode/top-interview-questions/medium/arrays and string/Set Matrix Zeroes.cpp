@@ -56,20 +56,10 @@ class Solution_AC {
   }
 };
 
+// inplace solution
 class Solution {
-  void print(vvi& matrix) {
-    int m = sz(matrix), n = sz(matrix[0]);
-    rep(i, 0, m) {
-      rep(j, 0, n) { cout << matrix[i][j] << ' '; }
-      cout << endl;
-    }
-    cout << endl;
-  }
-
  public:
   void setZeroes(vvi& matrix) {
-    // print(matrix);
-
     int m = sz(matrix), n = sz(matrix[0]);
     bool firstRowHasZero = false, firstColHasZero = false;
     rep(col, 0, n) {
@@ -96,39 +86,28 @@ class Solution {
       }
     }
 
-    // print(matrix);
-
     // process each row except top row
     rep(row, 1, m) {
       if (matrix[row][0] != 0) continue;
       // make this row as 0;
       fill(all(matrix[row]), 0);
-      // rep(col, 0, n) { matrix[row][col] = 0; }
     }
-
-    // print(matrix);
 
     // process each col except first col
     rep(col, 1, n) {
       if (matrix[0][col] != 0) continue;
       // make this col as 0;
-      rep(row, 0, m) { matrix[row][col] = 0; }
+      rep(row, 1, m) { matrix[row][col] = 0; }
     }
-
-    // print(matrix);
 
     // now process first row and col if needed
     if (firstRowHasZero) {
-      bool flag = matrix[0][0] == 0;
       fill(all(matrix[0]), 0);
-      if (flag) {
-        rep(row, 0, m) { matrix[row][0] = 0; }
-      }
-    } else if (firstColHasZero) {
-      rep(row, 0, m) { matrix[row][0] = 0; }
     }
 
-    // print(matrix);
+    if (firstColHasZero) {
+      rep(row, 0, m) { matrix[row][0] = 0; }
+    }
   }
 };
 
